@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es" data-font-scale="1" data-high-contrast="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo — Plataforma de Empleabilidad Inclusiva e IA</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Enlace de salto rápido para lectores de pantalla y teclado -->
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- BARRA SUPERIOR FIJA DE NAVEGACIÓN (30% Secundario: #1E3A8A) -->
+  <header class="top-navbar" role="banner">
+    <div class="nav-container">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">◈</span>
+        <span class="brand-name">Conecta <strong>Empleo</strong></span>
+      </div>
+
+      <!-- Pestañas de navegación SPA -->
+      <nav aria-label="Perfiles de usuario">
+        <ul class="nav-tabs" role="tablist">
+          <li role="presentation">
+            <button 
+              type="button" 
+              id="tab-estudiantes" 
+              class="nav-tab active" 
+              role="tab" 
+              aria-selected="true" 
+              aria-controls="panel-estudiantes"
+              data-target="panel-estudiantes">
+              1. Estudiantes
+            </button>
+          </li>
+          <li role="presentation">
+            <button 
+              type="button" 
+              id="tab-profesionales" 
+              class="nav-tab" 
+              role="tab" 
+              aria-selected="false" 
+              aria-controls="panel-profesionales"
+              data-target="panel-profesionales">
+              2. Profesionales
+            </button>
+          </li>
+          <li role="presentation">
+            <button 
+              type="button" 
+              id="tab-cambio" 
+              class="nav-tab" 
+              role="tab" 
+              aria-selected="false" 
+              aria-controls="panel-cambio"
+              data-target="panel-cambio">
+              3. Cambio de Sector
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main id="main-content" class="main-wrapper">
+    <!-- Región viva para anunciar cambios dinámicos a lectores de pantalla -->
+    <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- =====================================================================
+         VISTA 1: ESTUDIANTES (Diseño centrado estilo móvil/compacto)
+    ====================================================================== -->
+    <section 
+      id="panel-estudiantes" 
+      class="view-section active" 
+      role="tabpanel" 
+      aria-labelledby="tab-estudiantes">
+      
+      <div class="mobile-container">
+        <header class="view-header">
+          <span class="badge-role">Perfil Estudiante / Primer Empleo</span>
+          <h1>Prácticas y Oportunidades Junior</h1>
+          <p class="subtitle">Explora vacantes sin experiencia previa y potencia tu perfil con rutas guiadas.</p>
+        </header>
+
+        <!-- Buscador con filtros -->
+        <div class="card search-box" role="search">
+          <div class="form-group">
+            <label for="student-search">Buscar puesto o tecnología</label>
+            <input 
+              type="search" 
+              id="student-search" 
+              placeholder="Ej. Frontend, Soporte, Datos..." 
+              autocomplete="off">
+          </div>
+          <div class="filter-pills" role="group" aria-label="Filtrar por modalidad">
+            <button type="button" class="filter-btn active" data-filter="todos">Todos</button>
+            <button type="button" class="filter-btn" data-filter="remoto">Remoto</button>
+            <button type="button" class="filter-btn" data-filter="hibrido">Híbrido</button>
+            <button type="button" class="filter-btn" data-filter="part-time">Part-Time</button>
+          </div>
+        </div>
+
+        <!-- Lista de tarjetas de oferta (con Tooltip de jerga técnica y alerta de fecha) -->
+        <div id="student-jobs-list" class="jobs-stack">
+          <!-- Tarjeta 1 -->
+          <article class="card job-card" data-modality="remoto" data-keywords="frontend ui react web junior">
+            <div class="alert-deadline" role="status">
+              <span aria-hidden="true">⏳</span> Cierra en <strong>2 días</strong> (14 Dic)
+            </div>
+
+            <div class="job-header">
+              <h2>Practicante Desarrollo Web Frontend</h2>
+              <p class="company-meta">TechNova Labs • <strong>Remoto</strong> • Subvención: S/ 1,300</p>
+            </div>
+
+            <p class="job-desc">
+              Apoyo en maquetación accesible y consumo de 
+              <!-- Tooltip accesible de jerga técnica -->
+              <span class="tooltip-wrapper">
+                <button type="button" class="jargon-trigger" aria-describedby="tip-api">
+                  APIs REST <span class="info-dot" aria-hidden="true">?</span>
+                </button>
+                <span id="tip-api" role="tooltip" class="tooltip-box">
+                  <strong>¿Qué es una API REST?</strong> Es un puente de comunicación que permite a una página web pedir o enviar datos a un servidor de forma ordenada.
+                </span>
+              </span>
+              usando control de versiones en
+              <span class="tooltip-wrapper">
+                <button type="button" class="jargon-trigger" aria-describedby="tip-git">
+                  Git Flow <span class="info-dot" aria-hidden="true">?</span>
+                </button>
+                <span id="tip-git" role="tooltip" class="tooltip-box">
+                  <strong>¿Qué es Git Flow?</strong> Una forma organizada de guardar cambios en el código en equipo para no pisar el trabajo de otros compañeros.
+                </span>
+              </span>.
+            </p>
+
+            <div class="card-actions">
+              <button 
+                type="button" 
+                class="btn btn-accent btn-agenda" 
+                data-job-title="Practicante Desarrollo Web Frontend"
+                data-deadline="14 Dic - 18:00 hrs"
+                aria-pressed="false">
+                <span class="btn-icon" aria-hidden="true">📅</span>
+                <span class="btn-text">Guardar en Agenda</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Tarjeta 2 -->
+          <article class="card job-card" data-modality="hibrido part-time" data-keywords="datos sql excel analista junior">
+            <div class="alert-deadline urgent" role="status">
+              <span aria-hidden="true">🔥</span> ¡Últimas <strong>12 horas</strong> para postular!
+            </div>
+
+            <div class="job-header">
+              <h2>Trainee de Analítica de Datos</h2>
+              <p class="company-meta">Finanzas Andina • <strong>Híbrido (Part-Time)</strong> • S/ 1,250</p>
+            </div>
+
+            <p class="job-desc">
+              Limpieza de bases de datos y creación de tableros mediante consultas 
+              <span class="tooltip-wrapper">
+                <button type="button" class="jargon-trigger" aria-describedby="tip-etl">
+                  ETL <span class="info-dot" aria-hidden="true">?</span>
+                </button>
+                <span id="tip-etl" role="tooltip" class="tooltip-box">
+                  <strong>¿Qué es ETL?</strong> Significa Extraer, Transformar y Cargar: tomar datos desordenados de varios archivos, limpiarlos y juntarlos en un solo lugar.
+                </span>
+              </span>.
+            </p>
+
+            <div class="card-actions">
+              <button 
+                type="button" 
+                class="btn btn-accent btn-agenda" 
+                data-job-title="Trainee de Analítica de Datos"
+                data-deadline="Hoy - 23:59 hrs"
+                aria-pressed="false">
+                <span class="btn-icon" aria-hidden="true">📅</span>
+                <span class="btn-text">Guardar en Agenda</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Feedback visual de Agenda Guardada -->
+        <aside id="agenda-drawer" class="card agenda-summary hidden" aria-label="Recordatorios guardados">
+          <h3>📌 Recordatorios en tu Agenda</h3>
+          <ul id="agenda-list" class="agenda-items"></ul>
+        </aside>
+
+        <!-- Módulo Interactivo: Ruta IA -->
+        <section class="card ai-route-module" aria-labelledby="ai-route-title">
+          <div class="ai-badge">✨ Ruta IA Personalizada</div>
+          <h2 id="ai-route-title">Tu Plan de Aprendizaje Acelerado</h2>
+          <p class="small-text">Edita tu meta profesional para recalcular los micro-cursos gratuitos recomendados:</p>
+
+          <form id="ai-route-form" class="route-form">
+            <div class="form-group">
+              <label for="student-interest">Área de interés principal</label>
+              <select id="student-interest">
+                <option value="frontend">Desarrollo Web & Interfaces (UX/UI)</option>
+                <option value="datos">Analítica de Datos & Business Intelligence</option>
+                <option value="cloud">Infraestructura Cloud & Ciberseguridad</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="student-goal">Meta a 3 meses (editable)</label>
+              <input 
+                type="text" 
+                id="student-goal" 
+                value="Conseguir mis primeras prácticas remotas" 
+                required>
+            </div>
+            <button type="submit" class="btn btn-secondary">Actualizar Ruta IA</button>
+          </form>
+
+          <div class="recommended-courses" id="recommended-courses-box">
+            <!-- Renderizado dinámicamente por JS -->
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VISTA 2: PROFESIONALES (Diseño Desktop Dashboard)
+    ====================================================================== -->
+    <section 
+      id="panel-profesionales" 
+      class="view-section" 
+      role="tabpanel" 
+      aria-labelledby="tab-profesionales"
+      hidden>
+      
+      <div class="dashboard-container">
+        <!-- Encabezado con Control de Privacidad del CV -->
+        <header class="dashboard-top card">
+          <div>
+            <span class="badge-role">Dashboard Profesional Senior / Mid</span>
+            <h1>Panel de Oportunidades Estratégicas</h1>
+            <p class="subtitle">Gestiona tu visibilidad ante reclutadores y compara compatibilidad técnica.</p>
+          </div>
+
+          <!-- Toggle interactivo de privacidad -->
+          <div class="privacy-control">
+            <div class="privacy-info">
+              <span id="privacy-label" class="privacy-title">Visibilidad de CV: <strong>Público para Reclutadores</strong></span>
+              <span id="privacy-desc" class="privacy-sub">Tu perfil aparece en búsquedas activas verificadas.</span>
+            </div>
+            <button 
+              type="button" 
+              id="cv-privacy-toggle" 
+              class="toggle-switch" 
+              role="switch" 
+              aria-checked="true" 
+              aria-labelledby="privacy-label">
+              <span class="toggle-thumb"></span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Línea de Tiempo de Estado de Postulación -->
+        <section class="card timeline-card" aria-labelledby="timeline-heading">
+          <div class="section-row-header">
+            <h2 id="timeline-heading">Estado de Postulación Activa: <span>Arquitecto/a de Software Cloud</span></h2>
+            <span class="status-pill">En Evaluación Técnica</span>
+          </div>
+
+          <ol class="stepper-timeline" aria-label="Progreso de postulación">
+            <li class="step completed">
+              <div class="step-marker" aria-hidden="true">✓</div>
+              <div class="step-content">
+                <strong>1. CV Enviado</strong>
+                <span>02 Dic • Verificado</span>
+              </div>
+            </li>
+            <li class="step completed">
+              <div class="step-marker" aria-hidden="true">✓</div>
+              <div class="step-content">
+                <strong>2. Filtro IA Superado</strong>
+                <span>04 Dic • 94% afinidad</span>
+              </div>
+            </li>
+            <li class="step current" aria-current="step">
+              <div class="step-marker" aria-hidden="true">3</div>
+              <div class="step-content">
+                <strong>3. Entrevista Técnica</strong>
+                <span>15 Dic • 10:00 AM</span>
+              </div>
+            </li>
+            <li class="step pending">
+              <div class="step-marker" aria-hidden="true">4</div>
+              <div class="step-content">
+                <strong>4. Oferta Final</strong>
+                <span>Pendiente</span>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Grid Principal del Dashboard: Comparador + Panel de Criterios IA -->
+        <div class="dashboard-grid">
+          <!-- Tabla Comparadora de 2 Ofertas -->
+          <section class="card comparison-card" aria-labelledby="compare-heading">
+            <h2 id="compare-heading">Comparador Inteligente de Ofertas</h2>
+            <p class="small-text">Evalúa beneficios, requisitos críticos y porcentaje de afinidad calculado por IA.</p>
+
+            <div class="table-responsive">
+              <table class="compare-table">
+                <caption class="sr-only">Comparación detallada entre dos vacantes profesionales</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Criterio</th>
+                    <th scope="col">
+                      <strong>Oferta A: Tech Lead Frontend</strong>
+                      <span class="company-tag">GlobalBank Digital</span>
+                    </th>
+                    <th scope="col">
+                      <strong>Oferta B: Senior Product Engineer</strong>
+                      <span class="company-tag">CloudScale Latam</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Match IA Calculado</th>
+                    <td>
+                      <div class="match-score-box">
+                        <span id="match-score-a" class="match-value">92%</span>
+                        <div class="progress-bar"><div id="match-bar-a" class="progress-fill" style="width: 92%"></div></div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="match-score-box">
+                        <span id="match-score-b" class="match-value">78%</span>
+                        <div class="progress-bar"><div id="match-bar-b" class="progress-fill" style="width: 78%"></div></div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Compensación Mensual</th>
+                    <td>S/ 11,500 + Bono anual</td>
+                    <td>S/ 12,800 (Contrato USD)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Modalidad</th>
+                    <td>100% Remoto</td>
+                    <td>Híbrido (2 días en Miraflores)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Requisito Indispensable</th>
+                    <td>
+                      <span class="req-ok">✓ Cumples: Arquitectura Web & Liderazgo</span>
+                    </td>
+                    <td>
+                      <div class="req-warning" role="alert">
+                        <strong>⚠ Alerta de Requisito:</strong> Exige Certificación AWS Solutions Architect vigente (No detectada en tu CV).
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Acción Directa</th>
+                    <td>
+                      <button 
+                        type="button" 
+                        class="btn btn-accent btn-one-click" 
+                        data-offer="Tech Lead Frontend (GlobalBank Digital)">
+                        ⚡ Postular en 1 clic
+                      </button>
+                    </td>
+                    <td>
+                      <button 
+                        type="button" 
+                        class="btn btn-secondary btn-one-click" 
+                        data-offer="Senior Product Engineer (CloudScale Latam)">
+                        ⚡ Postular en 1 clic
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Confirmación visual de Postulación en 1 clic -->
+            <div id="one-click-feedback" class="confirmation-banner hidden" role="status"></div>
+          </section>
+
+          <!-- Panel Interactivo: Ajustar Criterios de IA -->
+          <aside class="card ai-criteria-panel" aria-labelledby="criteria-heading">
+            <div class="ai-badge">🎛️ Calibración en Vivo</div>
+            <h2 id="criteria-heading">Ajustar Criterios de IA</h2>
+            <p class="small-text">Selecciona tus prioridades para recalcular el % de Match de ambas ofertas:</p>
+
+            <fieldset class="criteria-fieldset">
+              <legend class="sr-only">Factores de ponderación para el algoritmo de afinidad</legend>
+              
+              <label class="checkbox-card">
+                <input type="checkbox" class="ai-criterion" data-impact-a="4" data-impact-b="-6" checked>
+                <span>Priorizar 100% Trabajo Remoto</span>
+              </label>
+
+              <label class="checkbox-card">
+                <input type="checkbox" class="ai-criterion" data-impact-a="-3" data-impact-b="8" checked>
+                <span>Maximizar Banda Salarial</span>
+              </label>
+
+              <label class="checkbox-card">
+                <input type="checkbox" class="ai-criterion" data-impact-a="3" data-impact-b="-4">
+                <span>Balance Vida-Trabajo (Sin guardias)</span>
+              </label>
+
+              <label class="checkbox-card">
+                <input type="checkbox" class="ai-criterion" data-impact-a="-2" data-impact-b="9">
+                <span>Flexibilidad en Certificaciones Cloud</span>
+              </label>
+            </fieldset>
+
+            <div class="ai-explanation-box">
+              <strong>Transparencia Algorítmica:</strong> El puntaje pondera tus habilidades verificadas frente a las prioridades marcadas arriba.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VISTA 3: CAMBIO DE SECTOR (Diseño Accesible + Control del Usuario)
+    ====================================================================== -->
+    <section 
+      id="panel-cambio" 
+      class="view-section" 
+      role="tabpanel" 
+      aria-labelledby="tab-cambio"
+      hidden>
+      
+      <div class="accessible-container">
+        <!-- Barra Superior Funcional de Accesibilidad Real -->
+        <div class="a11y-toolbar card" role="region" aria-label="Herramientas de accesibilidad visual">
+          <div class="a11y-title">
+            <span aria-hidden="true">♿</span>
+            <strong>Preferencias de Lectura y Contraste</strong>
+          </div>
+          <div class="a11y-controls">
+            <button type="button" id="btn-font-decrease" class="btn btn-outline" aria-label="Disminuir tamaño de letra">
+              A- <span class="sr-only">Reducir texto</span>
+            </button>
+            <span id="font-scale-indicator" class="scale-badge" aria-live="polite">100%</span>
+            <button type="button" id="btn-font-increase" class="btn btn-outline" aria-label="Aumentar tamaño de letra">
+              A+ <span class="sr-only">Aumentar texto</span>
+            </button>
+            <button 
+              type="button" 
+              id="btn-high-contrast" 
+              class="btn btn-secondary" 
+              aria-pressed="false">
+              ◐ Alto Contraste
+            </button>
+          </div>
+        </div>
+
+        <header class="view-header">
+          <span class="badge-role">Reconversión Laboral Asistida</span>
+          <h1>Traduce tu Experiencia a Nuevos Sectores</h1>
+          <p class="subtitle">Tu trayectoria previa tiene valor. Usa nuestro asistente guiado manteniendo siempre el control total de tu perfil.</p>
+        </header>
+
+        <!-- Simulador Interactivo de Asistente IA por Voz/Texto -->
+        <section class="card assistant-card" aria-labelledby="assistant-heading">
+          <h2 id="assistant-heading">Asistente IA de Habilidades Transferibles</h2>
+          <p class="small-text">Cuéntanos qué hacías antes (por texto o simulando dictado por voz) y revisa las sugerencias antes de añadirlas a tu CV.</p>
+
+          <div class="assistant-input-area">
+            <label for="past-experience-input">Describe tu experiencia previa:</label>
+            <div class="input-with-mic">
+              <textarea 
+                id="past-experience-input" 
+                rows="3" 
+                placeholder="Ej. Trabajé 6 años atendiendo clientes en tienda, manejando caja, inventarios y resolviendo reclamos difíciles..."></textarea>
+              <button 
+                type="button" 
+                id="btn-voice-sim" 
+                class="btn btn-secondary mic-btn" 
+                aria-pressed="false">
+                <span aria-hidden="true">🎙️</span>
+                <span id="mic-btn-text">Dictar por Voz</span>
+              </button>
+            </div>
+            <div id="voice-status" class="voice-feedback" aria-live="polite"></div>
+
+            <button type="button" id="btn-analyze-skills" class="btn btn-accent">
+              Analizar Habilidades Transferibles
+            </button>
+          </div>
+
+          <!-- Lista de sugerencias con botones Aceptar / Descartar (Control explícito del usuario) -->
+          <div id="skills-suggestions-container" class="suggestions-wrapper">
+            <h3>Sugerencias detectadas (Tú decides cuáles incluir):</h3>
+            <ul id="suggested-skills-list" class="skills-decision-list">
+              <!-- Poblado dinámicamente -->
+            </ul>
+          </div>
+        </section>
+
+        <!-- Resumen de Perfil y Confirmación Explícita de Envío de CV -->
+        <section class="card submit-cv-card" aria-labelledby="submit-heading">
+          <h2 id="submit-heading">Postulación Segura: Especialista en Éxito del Cliente (Sector Tech)</h2>
+          
+          <div class="accepted-skills-summary">
+            <strong>Habilidades validadas por ti para este envío:</strong>
+            <div id="accepted-skills-tags" class="tags-container">
+              <span class="empty-note">Aún no has aceptado habilidades sugeridas arriba.</span>
+            </div>
+          </div>
+
+          <div class="consent-box">
+            <label class="checkbox-card">
+              <input type="checkbox" id="explicit-consent-check">
+              <span>Confirmo que he revisado mis datos y autorizo el envío de mi perfil adaptado a esta vacante.</span>
+            </label>
+          </div>
+
+          <button type="button" id="btn-send-cv" class="btn btn-accent btn-large">
+            Enviar Postulación Oficial
+          </button>
+
+        
+          <!-- Comprobante con código único -->
+          <div id="receipt-box" class="receipt-card hidden" role="region" aria-live="assertive">
+            <div class="receipt-header">
+              <span class="receipt-check" aria-hidden="true">✔</span>
+              <h3>¡Postulación Confirmada con Éxito!</h3>
+            </div>
+            <p>Hemos enviado tu perfil adaptado. Guarda este código para tu seguimiento:</p>
+            <div class="receipt-code-display">
+              <span>Código de Comprobante:</span>
+              <strong id="receipt-code-value">CE-2026-0000</strong>
+            </div>
+            <p class="small-text" id="receipt-timestamp"></p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
